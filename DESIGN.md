@@ -6,7 +6,7 @@ Video overview: <https://youtu.be/AfH7WVQlYsA>
 
 ## Scope
 
-This database reviews nutrition referrals to support community hypertension programs. It uses synthetic participant records to organize blood pressure assessments, referrals, outreach attempts, completion information, and later assessments. The goal is make the pathway easier to review and identify gaps that may need attention.
+This database reviews nutrition referrals to support community hypertension programs. It uses synthetic participant records to organize blood pressure assessments, referrals, outreach attempts, completion information, and later assessments. The goal is to make the pathway easier to review and identify gaps that may need attention.
 
 The databases includes:
 
@@ -32,7 +32,7 @@ The database doesn't send referrals, contact participants, book appointments, or
 
 ## Representation
 
-The database uses five SQLite tables with. Each is delcared `STRICT`, which rejects values that cannot be stored. This design requires SQLite 3.37.0 or newer.
+The database uses five SQLite tables. Each is delcared `STRICT`, which rejects values that cannot be stored. This design requires SQLite 3.37.0 or newer.
 
 `INTEGER` identifies age and whole-number blood pressure readings.
 `TEXT` is used for names, categories, language, statuses, and dates. Each table has an integer primary key that identifies its record.
@@ -52,7 +52,7 @@ The `program_sites` table represents a clinic or community-health program site. 
 * `site_id`: An `INTEGER` primary key that uniquely identifies the site
 * `name`: A required `TEXT` value for site's name. A `UNIQUE` constraint prevents duplicate stored names
 * `county`: A required `TEXT` value identifying the county associated with the site
-* `site_type`: A required `TEXT` description of the setting, such as a clinic or community program.
+* `site_type`: A required `TEXT` description of the setting, such as a clinic or community program
 * `active_status`: A required `TEXT` value limited to `active` or `inactive`. It defaults to `active` so a newly entered site is treated as active
 
 All non-key fields are required. Activity status allows a site to remain in the database after it stops operating without deleting the participant relationships.
@@ -67,7 +67,7 @@ The `participants` table represents synthetic people enrolled at program sites. 
 * `age_at_enrollment`: An optional `INTEGER` representing the age when the participant enrolled. It must be between 18 and 120, inclusive
 * `preferred_language`: An optional `TEXT` value recording a language preference
 
-Age and preferred language can be `NULL` to represent missing information. THerefore, the age constraint rejects ages recorded outside the range but doesn't verify adulthood when age is missing.
+Age and preferred language can be `NULL` to represent missing information. Therefore, the age constraint rejects ages recorded outside the range but doesn't verify adulthood when age is missing.
 
 #### Blood pressure assessments
 
@@ -109,12 +109,12 @@ The `referrals` table connects an assessment to a nutrition service and records 
 * `completion_date`: A nullable `TEXT` date recording when the referral was completed
 * `referral_status`: A required `TEXT` value limited to `open`, `contacted`, `scheduled`, `completed`, `declined`, `unable_to_reach`, or `cancelled`. It defaults to `open`
 
-The three nullable date fields must contain valid canonical dates. They are restricted by the following rules:
+The three nullable date fields must contain valid dates. They are restricted by the following rules:
 
 * A supplied first-contact date must be on or after the referral date
 * A last-contact date requires a first-contact date and cannot precede it
 * A completion date requires a first-contact date and cannot precede it
-* A referral has status `completed` if and only if it has a completion date Those values must remain consistent when a row is inserted or updated
+* A referral has status `completed` if and only if it has a completion date. Those values must remain consistent when a row is inserted or updated
 * The statuses `contacted`, `scheduled`, `completed`, `declined`, and `unable_to_reach` require a first-contact date. An `open` or `cancelled` referral can exist before any outreach attempt is recorded
 
 These rules permit same-day events. They do not require a last-contact date for every contacted referral or require it to be on or before completion.
@@ -133,7 +133,7 @@ As detailed by the diagram:
 * Assessments generate referrals. An assessment can have zero or many referrals. Each referral originates from one assessment. An assessment may have no referral or may lead to referrals for several different services
 * Nutrition services receive referrals. A service can have zero or many referrals. Each referral identifies exactly one service. A service can be added to the catalog before receiving any referrals
 
-Together, these relationships allow assessments and nutrition services to have a many-to-many relationship through referrals, with at most one referral for each assessment/service pair. Participants are connected to services through their assessments and referrals
+Together, these relationships allow assessments and nutrition services to have a many-to-many relationship through referrals, with at most one referral for each assessment/service pair. Participants are connected to services through their assessments and referrals.
 
 ## Optimizations
 
