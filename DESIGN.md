@@ -6,7 +6,7 @@ Video overview: <https://youtu.be/AfH7WVQlYsA>
 
 ## Scope
 
-This database reviews nutrition referrals to support community hypertension programs. It uses synthetic participant records to organize blood pressure assessments, referrals, outreach attemps, completion information, and later assessments. The goal is make the pathway easier to review and identify gaps that may need attention.
+This database reviews nutrition referrals to support community hypertension programs. It uses synthetic participant records to organize blood pressure assessments, referrals, outreach attempts, completion information, and later assessments. The goal is make the pathway easier to review and identify gaps that may need attention.
 
 The databases includes:
 
